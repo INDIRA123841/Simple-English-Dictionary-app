@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Dictionary</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Fontdiner+Swanky&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(160deg,rgb(26, 184, 184),grey);
+            position: relative;
+        }
+        nav{
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 5px ;
+            background-color: rgb(161, 161, 157);
+            width: 100%;
+            height: 10vh;
+            border: 2px solid wheat;
+        }
+        nav h2{
+            color: darkred;
+            font-size: 30px;
+            font-family: "Fontdiner Swanky", serif;
+            font-weight: 400;
+            font-style: normal;
+
+        }
+        nav .account{
+            display: flex;
+            gap: 2em;
+            margin-right: 3em;
+            margin-top: 10px;
+        }
+        .account i{
+            font-size: 25px;
+            color: rgb(255, 255, 255);
+        }
+        .account i:hover{
+            color:rgb(73, 73, 74);
+            transition: 0.5s;
+        }
+        h1{
+            text-align: center;
+            margin: 30px 0;
+            color: rgb(69, 3, 29);
+            box-shadow: 5px 5px 10px rgb(211, 202, 184);
+            padding: 10px;
+            font-family: "Luckiest Guy", cursive;
+            font-weight: 400;
+            font-style: normal;
+
+        }
+        .container{
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            display: block;
+        }
+        .search-row{
+            display: flex;
+        }
+
+         .search-input{
+              width: 600px;
+        }
+        .search-input input{
+            border: none;
+            outline: none;
+            padding: 15px;
+            border-radius: 30px;
+            width: 100%;
+            font-size: 20px;
+            color:rgb(74, 73, 73);
+            font-weight: 600;
+            position: relative;
+        }
+        
+        .search-input i{
+            position: absolute;
+            left: 77%;
+            font-size: 20px;
+            height: 53px;
+            width: 60px;
+            border-top-right-radius: 30px;
+            border-bottom-right-radius: 30px;
+            background-color: rgb(200, 208, 208);
+            line-height: 50px;
+            
+        }
+        .search-row button{
+            margin-left: 10px;
+            padding:10px 15px;
+            border: none;
+            border-radius: 30px;
+            background-color: rgb(23, 120, 7);
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .search-row button:hover{
+            transform: rotate(5deg);
+            transition:0.5s;
+            background-color: rgb(88, 146, 1);
+        }
+        .about{
+            position: absolute;
+            left: 30%;
+            margin-top: 40px;
+            max-height: fit-content;
+            width:fit-content;
+            background: #d59393;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow:  0 5px 8px white;
+            
+            
+
+
+        }
+        .about div{
+            font-size: 25px;
+            font-weight: bold;
+            color: beige;
+
+        }
+        .about span{
+            color: darkred;
+            font-size: 20px;
+            
+        }
+        @media (max-width:480px){
+            nav h2{
+                font-size: 6vw;
+            }
+            nav{
+               gap: 3em;
+            }
+            h1{
+                font-size: 8vw;
+            }
+            .account i{
+                font-size: 8vw;
+            }
+            .search-row{
+                flex-wrap: wrap;
+            }
+            .search-input{
+                width: 80vw;
+                margin-bottom: 20px;
+
+            }
+            .search-input input{
+                padding: 10px;
+            }
+            .search-input i{
+                left: 85%;
+                height: 43px;
+                width: 45px;
+                line-height: 40px;
+            }
+            .about {
+                left: 10px;
+                width: 70vw;
+                text-wrap: wrap;
+            
+            }
+            .about div{
+                font-size: 6vw;
+            }
+            .about span{
+                font-size: 5vw;
+            }
+        }
+        @media (prefers-color-scheme: dark){
+            body{
+                background: #8a8888;
+            }
+            nav{
+                background: #545353;
+            }
+            nav h2{
+                color: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>DICTIONARY</h2>
+        <div class="account">
+            <i class="fa-solid fa-circle-user"></i>
+            <i class="fa-solid fa-house"></i>
+
+        </div>
+
+    </nav>
+    <h1>ENGLISH - DICTIONARY <i class="fa-solid fa-book-open-reader"></i></h1>
+    <div class="container">
+        <div class="search-row">
+            <div class="search-input">
+                <input type="text" id="searchBar" />
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>  
+            <button type="submit" id="searchBtn">SEARCH</button>
+        
+        </div>
+        <div class="result">
+           
+
+        </div>
+    </div>
+    <script src="script.js"></script>
+    
+</body>
+</html>
